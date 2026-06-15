@@ -32,3 +32,19 @@ for (const options of auto){
 
  
 })
+
+test.only ('Auto index', async ({page}) =>{
+
+    await page.goto('https://www.amazon.in/')
+
+    await page.locator('(//input[contains(@id,"search")])[1]').fill('phones')
+
+    await page.waitForSelector ("//div[contains(@class,'left-pane-results-container')]/div")
+
+    const auto3rd = await page.locator ("//div[contains(@class,'left-pane-results-container')]/div").nth(2)
+
+    await auto3rd.click()
+
+    console.log (await auto3rd.textContent())
+
+})
